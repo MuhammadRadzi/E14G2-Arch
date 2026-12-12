@@ -14,6 +14,9 @@ Each directory contains a separate fix or topic, along with its own
   mode switcher using `fuzzel`, similar to Windows+P.
 - [`sof-microphone-fix/`](./sof-microphone-fix) — Fixes the internal
   microphone when it is detected but produces no sound.
+- [`suspend-freeze-fix/`](./suspend-freeze-fix) — Fixes intermittent freezes
+  when suspending (`Fn + 4`) while a FUSE filesystem (such as `ntfs-3g`) is
+  mounted.
 
 ## Target System
 
