@@ -1,33 +1,30 @@
 # Display Mode Switcher
 
 A Windows+P-like display mode menu for Hyprland. It uses `fuzzel` as the
-picker to switch between the laptop display and an external monitor
-connected through HDMI.
+picker to switch between the laptop display and an external monitor.
 
 ## Features
 
-The script provides four options through `fuzzel --dmenu`:
+The script provides four options through `fuzzel --dmenu`, with the currently
+active mode marked as `(active)`:
 
 - **PC screen only** — only the laptop display is active
 - **Duplicate** — mirrors the laptop display to the external monitor
-- **Extend** — uses both displays side by side, with the external monitor
-  positioned on the right
-- **Second screen only** — only the external monitor is active
+- **Extend** — uses both displays side by side, placing the external monitor
+  automatically to the right (`auto-right`) regardless of scaling or resolution
+- **Second screen only** — only the external monitor is active (verifies the
+  external display is active before disabling the laptop screen)
 
-The script first checks whether an external monitor is detected through
-`hyprctl monitors all`. If no external monitor is detected, it displays a
-notification and exits.
+The script automatically detects the laptop (`eDP*` / `LVDS*`) and external
+(HDMI, DisplayPort, USB-C) outputs through `hyprctl monitors all -j`. If no
+external monitor is detected and the laptop display was previously disabled,
+it automatically re-enables the laptop display.
 
 ## Requirements
 
-- Hyprland with the `eDP-1` laptop output and `HDMI-A-1` external output.
-  Adjust the `LAPTOP` and `EXTERNAL` variables at the beginning of the script
-  if your output names are different. Check your output names with:
-
-  ```bash
-  hyprctl monitors all
-  ```
-
+- Hyprland (`hyprctl keyword monitor` — works with both `hyprland.conf` and
+  Lua-based configs)
+- `jq` — parses `hyprctl monitors all -j`
 - `fuzzel` — dmenu launcher
 - `notify-send` — usually provided by `libnotify`
 
